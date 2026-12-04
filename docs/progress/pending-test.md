@@ -9,7 +9,8 @@ description: 当前版本已实现但仍需人工验证的变更项
 
 - 原因与范围：合并上游至 `0beced6`，同步 MiniMax H3 图片支持、参考图处理及 H3 视频分辨率修复；保留 fork 的 Grok 适配、历史媒体恢复及后台布局修复，版本号沿用上游 `v0.8.5`。
 - 同步检查：合并无冲突，`git diff --check --cached` 通过，未合并文件及跟踪的测试源码均为零；TODO 清单无需调整。
-- 部署验证：待服务器备份、Docker 构建及线上健康检查完成后补充结果。
+- 部署验证：业务合并提交 `fc0a347` 已推送并部署，服务器 `docker compose -f docker-compose.deploy.yml build app` 成功；运行镜像与构建镜像一致（`107b06903530`），容器重启次数为零。内外网 `/api/health` 返回 `ok`，登录页均返回 200；在线数据库及独立备份的 `PRAGMA quick_check` 均返回 `ok`，启动日志未见错误，FFmpeg 6.1.4 可执行，三个平台的 Bridge 产物存在。构建使用的临时 4 GiB 交换空间已关闭并删除。
+- 回滚准备：数据和配置备份位于 `/root/canvas-backups/sync-20261204-H4nm7x/data-and-config.tar.gz`，同目录 `database.sqlite3` 为 SQLite 在线备份、`build.log` 为构建日志；旧镜像保留为 `tigerowo-infinite-canvas:rollback-20261204`。
 - 人工验证：需使用实际账号检查 MiniMax H3 图片生成、参考图输入和 H3 视频分辨率；不自动发起付费 AI 请求。
 
 ## v0.8.5 上游同步与部署
