@@ -101,7 +101,7 @@ export type AiConfig = {
         workflowAgent: string;
     };
     localChannels: LocalModelChannel[];
-    publicChannels: Array<{ id?: string; protocol?: LocalModelChannel["protocol"]; name?: string; baseUrl?: string; models?: string[]; modelCapabilities?: ModelCapabilities; parameterTranslationModels?: string[]; workflows?: WorkflowSummary[]; weight?: number; timeout?: number; enabled?: boolean; remark?: string }>;
+    publicChannels: Array<{ id?: string; protocol?: LocalModelChannel["protocol"]; name?: string; baseUrl?: string; models?: string[]; modelCapabilities?: ModelCapabilities; parameterTranslationModels?: string[]; parameterTranslationFields?: Record<string, string[]>; workflows?: WorkflowSummary[]; weight?: number; timeout?: number; enabled?: boolean; remark?: string }>;
     syncStorageConfig: boolean;
     syncWebDAVStorageConfig: boolean;
     activeChannelId: string;
@@ -271,6 +271,7 @@ function isVideoModelName(model: string) {
         (value.includes("minimax-h3") && !miniMaxImageModels.some((name) => name.toLowerCase() === value)) ||
         value.includes("skyreels") ||
         value.includes("happyhorse") ||
+        value.includes("happywan") ||
         value.includes("runway") ||
         value.includes("aleph") ||
         value.includes("vidu") ||
